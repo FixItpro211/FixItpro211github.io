@@ -1,28 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0" />
-<title>ZombieHunter - Designed by FixItpro</title>
-<link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SoftColony - We offer free and safe software, movies and games. Download premium games, movies, software and more.">
+    <title>SoftColony - Free & Safe Software, Movies & Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-<div id="overlay">
-<h1>ZombieHunter</h1>
-<p>Designed by FixItpro</p>yjht
-<button id="startBtn">Start Game</button>
-<small>WASD move • Mouse look • Left click shoot • Shift run</small>
-</div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-layer-group"></i></span>
+                <span class="logo-text">Soft<span class="logo-highlight">Colony</span></span>
+            </a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search files, games, software...">
+            </div>
+            <div class="nav-links">
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#featured" class="nav-link">Trending</a>
+                <a href="admin.html" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Upload
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
 
-<div id="hud">
-<div>Health: <span id="health">100</span></div>
-<div>Score: <span id="score">0</span></div>
-<div>Zombies: <span id="zombiesCount">0</span></div>
-</div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#categories">Categories</a>
+        <a href="#featured">Trending</a>
+        <a href="admin.html" class="btn btn-primary">Upload File</a>
+    </div>
 
-<div id="crosshair">+</div>
-<audio id="bgm" src="assets/music/bgm.mp3" loop></audio>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>We Offer <span class="gradient-text">Free & Safe</span> Software, Movies & Games</h1>
+            <p>Discover, share, and download premium games, movies, software, and more. Join millions of users in the largest <strong>SoftColony</strong> community.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50000">0</span>
+                    <span class="stat-label">Files</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1200000">0</span>
+                    <span class="stat-label">Downloads</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="45000">0</span>
+                    <span class="stat-label">Users</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#featured" class="btn btn-primary btn-lg">
+                    <i class="fas fa-compass"></i> Explore Files
+                </a>
+                <a href="admin.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload
+                </a>
+            </div>
+        </div>
+    </section>
 
-<script type="module" src="game.js"></script>
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse by Category</h2>
+                <p>Find exactly what you're looking for</p>
+            </div>
+            <div class="category-grid">
+                <a href="category.html?type=games" class="category-card">
+                    <div class="category-icon games">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Games</h3>
+                    <p>PC, Mobile & Console Games</p>
+                    <span class="file-count">12,450 files</span>
+                </a>
+                <a href="category.html?type=movies" class="category-card">
+                    <div class="category-icon movies">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Movies</h3>
+                    <p>Hollywood, Bollywood & More</p>
+                    <span class="file-count">8,320 files</span>
+                </a>
+                <a href="category.html?type=software" class="category-card">
+                    <div class="category-icon software">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Software</h3>
+                    <p>Applications & Utilities</p>
+                    <span class="file-count">15,680 files</span>
+                </a>
+                <a href="category.html?type=music" class="category-card">
+                    <div class="category-icon music">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Music</h3>
+                    <p>Albums, Singles & Playlists</p>
+                    <span class="file-count">22,100 files</span>
+                </a>
+                <a href="category.html?type=ebooks" class="category-card">
+                    <div class="category-icon ebooks">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>E-Books</h3>
+                    <p>Books & Documents</p>
+                    <span class="file-count">6,780 files</span>
+                </a>
+                <a href="category.html?type=android" class="category-card">
+                    <div class="category-icon android">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <h3>Android Apps</h3>
+                    <p>APK Files & Mods</p>
+                    <span class="file-count">9,540 files</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Files Section -->
+    <section class="featured" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Files</h2>
+                <p>Most popular downloads this week</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all">All</button>
+                <button class="tab-btn" data-tab="games">Games</button>
+                <button class="tab-btn" data-tab="software">Software</button>
+                <button class="tab-btn" data-tab="movies">Movies</button>
+            </div>
+            <div class="files-grid" id="filesGrid">
+                <!-- Files will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Start sharing files in three simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number>
+                    <div">1</div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Account</h3>
+                    <p>Sign up for free and get access to unlimited uploads and downloads.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Files</h3>
+                    <p>Drag and drop your files or browse from your device. Support up to 5GB per file.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Share & Download</h3>
+                    <p>Share your files with the community and download from millions of resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Get Started?</h2>
+                <p>Join our community of file sharers and access unlimited resources.</p>
+                <a href="admin.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-rocket"></i> Start Sharing Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon"><i class="fas fa-layer-group"></i></span>
+                        <span class="logo-text">Soft<span class="logo-highlight">Colony</span></span>
+                    </a>
+                    <p>The ultimate destination for games, movies, software, and more. Share and discover with ease.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#featured">Trending</a>
+                    <a href="admin.html">Upload</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="category.html?type=games">Games</a>
+                    <a href="category.html?type=movies">Movies</a>
+                    <a href="category.html?type=software">Software</a>
+                    <a href="category.html?type=music">Music</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FileVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

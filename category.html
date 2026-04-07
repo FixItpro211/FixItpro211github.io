@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category - FileVault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-layer-group"></i></span>
+                <span class="logo-text">Soft<span class="logo-highlight">Colony</span></span>
+            </a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search files, games, software...">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="index.html#featured" class="nav-link">Trending</a>
+                <a href="admin.html" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Upload
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#featured">Trending</a>
+        <a href="admin.html" class="btn btn-primary">Upload File</a>
+    </div>
+
+    <!-- Category Page -->
+    <section class="category-page">
+        <div class="container">
+            <div class="category-header">
+                <h1 id="categoryTitle">Category</h1>
+                <p>Browse all files in this category</p>
+            </div>
+
+            <div class="category-filters">
+                <select class="filter-select" id="sortFilter">
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Newest First</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="size">File Size</option>
+                </select>
+                <select class="filter-select" id="yearFilter">
+                    <option value="">All Years</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                </select>
+                <select class="filter-select" id="qualityFilter">
+                    <option value="">All Quality</option>
+                    <option value="4k">4K</option>
+                    <option value="1080p">1080p</option>
+                    <option value="720p">720p</option>
+                    <option value="hd">HD</option>
+                    <option value="sd">SD</option>
+                </select>
+            </div>
+
+            <div class="files-grid" id="categoryFiles">
+                <!-- Files loaded dynamically -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">4</button>
+                <button class="pagination-btn">5</button>
+                <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon"><i class="fas fa-layer-group"></i></span>
+                        <span class="logo-text">Soft<span class="logo-highlight">Colony</span></span>
+                    </a>
+                    <p>The ultimate destination for games, movies, software, and more. Share and discover with ease.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#categories">Categories</a>
+                    <a href="index.html#featured">Trending</a>
+                    <a href="admin.html">Upload</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="category.html?type=games">Games</a>
+                    <a href="category.html?type=movies">Movies</a>
+                    <a href="category.html?type=software">Software</a>
+                    <a href="category.html?type=music">Music</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FileVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Add modal styles
+        const modalStyles = document.createElement('style');
+        modalStyles.textContent = `
+            .download-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; }
+            .modal-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); }
+            .modal-content { position: relative; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 2.5rem; max-width: 400px; width: 90%; text-align: center; animation: modalPop 0.3s ease; }
+            @keyframes modalPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+            .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #64748b; font-size: 1.25rem; cursor: pointer; padding: 0.5rem; }
+            .modal-close:hover { color: #f8fafc; }
+            .modal-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; color: white; }
+            .modal-content h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #f8fafc; }
+            .file-info { color: #94a3b8; font-size: 0.875rem; margin-bottom: 1.5rem; }
+            .download-options { margin-bottom: 1.5rem; }
+            .download-btn { width: 100%; padding: 0.875rem 1rem; border: none; border-radius: 8px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+            .download-btn.primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+            .download-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+            .download-progress { margin-bottom: 1.5rem; display: none; }
+            .progress-bar-container { height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 0.75rem; }
+            .progress-fill { height: 100%; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 999px; width: 0%; transition: width 0.3s ease; }
+            .progress-text { color: #64748b; font-size: 0.875rem; }
+            .download-info { display: flex; justify-content: center; gap: 1.5rem; color: #64748b; font-size: 0.8125rem; }
+        `;
+        document.head.appendChild(modalStyles);
+        // Category Page Specific JS
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get category from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('type') || 'games';
+
+            // Update page title
+            const categoryTitle = document.getElementById('categoryTitle');
+            const titles = {
+                games: 'Games',
+                movies: 'Movies',
+                software: 'Software',
+                music: 'Music',
+                ebooks: 'E-Books',
+                android: 'Android Apps'
+            };
+            categoryTitle.textContent = titles[category] || 'Category';
+
+            // Sample files for category
+            const categoryFiles = getCategoryFiles(category);
+
+            // Render files
+            renderCategoryFiles(categoryFiles);
+
+            // Filter handlers
+            const sortFilter = document.getElementById('sortFilter');
+            sortFilter.addEventListener('change', () => {
+                const sorted = sortFiles([...categoryFiles], sortFilter.value);
+                renderCategoryFiles(sorted);
+            });
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Pagination
+            document.querySelectorAll('.pagination-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.pagination-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function getCategoryFiles(category) {
+            const allFiles = [
+                { id: 1, title: "Cyberpunk 2077: Phantom Liberty", category: "games", size: "85.2 GB", downloads: 125400, date: "2026-02-15" },
+                { id: 2, title: "GTA VI (Beta)", category: "games", size: "120 GB", downloads: 456700, date: "2026-02-20" },
+                { id: 3, title: "Elden Ring DLC", category: "games", size: "45 GB", downloads: 156300, date: "2026-02-18" },
+                { id: 4, title: "Minecraft: Java Edition", category: "games", size: "500 MB", downloads: 567800, date: "2026-01-20" },
+                { id: 5, title: "Fortnite Chapter 5", category: "games", size: "28 GB", downloads: 789000, date: "2026-02-05" },
+                { id: 6, title: "Call of Duty 2026", category: "games", size: "150 GB", downloads: 345600, date: "2026-01-15" },
+                { id: 7, title: "FIFA 26", category: "games", size: "75 GB", downloads: 234500, date: "2026-02-01" },
+                { id: 8, title: "Red Dead Redemption 3", category: "games", size: "110 GB", downloads: 567800, date: "2026-02-10" },
+                { id: 9, title: "Avatar: The Way of Water", category: "movies", size: "3.2 GB", downloads: 234500, date: "2026-01-28" },
+                { id: 10, title: "The Batman 2024", category: "movies", size: "2.8 GB", downloads: 198500, date: "2026-01-15" },
+                { id: 11, title: "Avengers: Endgame 4K", category: "movies", size: "8.5 GB", downloads: 345600, date: "2026-01-10" },
+                { id: 12, title: "Spider-Man 4", category: "movies", size: "2.5 GB", downloads: 289000, date: "2026-02-05" },
+                { id: 13, title: "Windows 11 Pro 24H2", category: "software", size: "5.8 GB", downloads: 89200, date: "2026-02-10" },
+                { id: 14, title: "Adobe Creative Cloud 2026", category: "software", size: "15.7 GB", downloads: 67800, date: "2026-02-01" },
+                { id: 15, title: "Microsoft Office 2026", category: "software", size: "4.5 GB", downloads: 78900, date: "2026-02-08" },
+                { id: 16, title: "VS Code 2026", category: "software", size: "350 MB", downloads: 234000, date: "2026-02-12" },
+            ];
+
+            return allFiles.filter(f => f.category === category);
+        }
+
+        function renderCategoryFiles(files) {
+            const grid = document.getElementById('categoryFiles');
+            
+            if (files.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>No files found in this category</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const icons = {
+                games: 'gamepad',
+                movies: 'film',
+                software: 'laptop-code',
+                music: 'music',
+                ebooks: 'book-open',
+                android: 'android'
+            };
+
+            grid.innerHTML = files.map(file => `
+                <div class="file-card animate-fade-in">
+                    <div class="file-preview ${file.category}">
+                        <i class="fas fa-${icons[file.category] || 'file'}"></i>
+                    </div>
+                    <div class="file-content">
+                        <h3 class="file-title">${file.title}</h3>
+                        <div class="file-meta">
+                            <span><i class="fas fa-download"></i> ${formatNumber(file.downloads)}</span>
+                            <span><i class="fas fa-file"></i> ${file.size}</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn btn-primary btn-sm" onclick="downloadFile(${file.id})">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="shareFile(${file.id})">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function sortFiles(files, sortType) {
+            switch(sortType) {
+                case 'popular':
+                    return files.sort((a, b) => b.downloads - a.downloads);
+                case 'newest':
+                    return files.sort((a, b) => new Date(b.date) - new Date(a.date));
+                case 'name':
+                    return files.sort((a, b) => a.title.localeCompare(b.title));
+                case 'size':
+                    return files.sort((a, b) => parseSize(b.size) - parseSize(a.size));
+                default:
+                    return files;
+            }
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function parseSize(size) {
+            const match = size.match(/([\d.]+)\s*(GB|MB|KB)/i);
+            if (!match) return 0;
+            const num = parseFloat(match[1]);
+            const unit = match[2].toUpperCase();
+            if (unit === 'GB') return num * 1024 * 1024;
+            if (unit === 'MB') return num * 1024;
+            return num;
+        }
+
+        function downloadFile(id) {
+            const files = getCategoryFiles(new URLSearchParams(window.location.search).get('type') || 'games');
+            const file = files.find(f => f.id === id);
+            if (file) {
+                showDownloadModal(file);
+            }
+        }
+
+        // Show Download Modal
+        function showDownloadModal(file) {
+            const modal = document.createElement('div');
+            modal.className = 'download-modal';
+            modal.innerHTML = `
+                <div class="modal-overlay" onclick="this.closest('.download-modal').remove()"></div>
+                <div class="modal-content">
+                    <button class="modal-close" onclick="this.closest('.download-modal').remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="modal-icon">
+                        <i class="fas fa-${getCategoryIcon(file.category)}"></i>
+                    </div>
+                    <h3>${file.title}</h3>
+                    <p class="file-info">${file.size} • ${file.category.toUpperCase()}</p>
+                    
+                    <div class="download-options">
+                        <button class="download-btn primary" onclick="startCategoryDownload(${file.id})">
+                            <i class="fas fa-download"></i> Direct Download
+                        </button>
+                    </div>
+                    
+                    <div class="download-progress" style="display: none;">
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" id="downloadProgress"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">Preparing download...</p>
+                    </div>
+                    
+                    <div class="download-info">
+                        <p><i class="fas fa-download"></i> ${formatNumber(file.downloads)} downloads</p>
+                        <p><i class="fas fa-shield-alt"></i> Safe & Verified</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function startCategoryDownload(id) {
+            const files = getCategoryFiles(new URLSearchParams(window.location.search).get('type') || 'games');
+            const file = files.find(f => f.id === id);
+            if (!file) return;
+
+            const progressDiv = document.querySelector('.download-progress');
+            const progressFill = document.getElementById('downloadProgress');
+            const progressText = document.getElementById('progressText');
+            const downloadBtns = document.querySelector('.download-options');
+
+            progressDiv.style.display = 'block';
+            downloadBtns.style.display = 'none';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    progressFill.style.width = '100%';
+                    progressText.textContent = 'Download complete!';
+
+                    setTimeout(() => {
+                        const blob = new Blob(['This is a sample file from SoftColony'], { type: 'text/plain' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = file.title.replace(/[^a-z0-9]/gi, '_') + '.txt';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        alert('Download started: ' + file.title);
+                    }, 500);
+                } else {
+                    progressFill.style.width = progress + '%';
+                    progressText.textContent = 'Downloading... ' + Math.floor(progress) + '%';
+                }
+            }, 150);
+        }
+    </script>
+</body>
+</html>

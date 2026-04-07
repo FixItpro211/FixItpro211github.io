@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File - FileVault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cloud-arrow-up"></i>
+                <span>FileVault</span>
+            </a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search files, games, software...">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="index.html#featured" class="nav-link">Trending</a>
+                <span id="welcomeMessage" class="nav-link admin-welcome" style="color: var(--success-color);"></span>
+                <button class="btn btn-danger" onclick="logout()" style="padding: 0.5rem 1rem; margin-left: 0.5rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#featured">Trending</a>
+        <a href="upload.html" class="btn btn-primary">Upload File</a>
+    </div>
+
+    <!-- Upload Page -->
+    <section class="upload-page">
+        <div class="upload-container">
+            <div class="upload-card">
+                <div class="upload-header">
+                    <h1><i class="fas fa-cloud-upload-alt"></i> Admin Upload Dashboard</h1>
+                    <p>Share your files with the community. Maximum file size: 5GB</p>
+                </div>
+
+                <form id="uploadForm">
+                    <!-- Dropzone -->
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Drag & Drop your file here</h3>
+                        <p>or click to browse from your computer</p>
+                        <input type="file" id="fileInput" style="display: none;">
+                    </div>
+
+                    <!-- File Selected Info -->
+                    <div class="file-selected" id="fileSelected">
+                        <div class="file-selected-icon">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <div class="file-selected-info">
+                            <div class="file-selected-name" id="fileName">filename.zip</div>
+                            <div class="file-selected-size" id="fileSize">125 MB</div>
+                        </div>
+                        <button type="button" class="file-selected-remove" id="removeFile">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Upload Progress -->
+                    <div class="upload-progress" id="uploadProgress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0% uploaded</div>
+                    </div>
+
+                    <!-- File Details -->
+                    <div class="form-group">
+                        <label for="fileTitle">File Title *</label>
+                        <input type="text" id="fileTitle" placeholder="Enter a title for your file" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fileCategory">Category *</label>
+                            <select id="fileCategory" required>
+                                <option value="">Select category</option>
+                                <option value="games">Games</option>
+                                <option value="movies">Movies</option>
+                                <option value="software">Software</option>
+                                <option value="music">Music</option>
+                                <option value="ebooks">E-Books</option>
+                                <option value="android">Android Apps</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fileVersion">Version (optional)</label>
+                            <input type="text" id="fileVersion" placeholder="e.g., 1.0.0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileDescription">Description *</label>
+                        <textarea id="fileDescription" placeholder="Describe your file, include system requirements, features, etc." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fileTags">Tags (comma separated)</label>
+                            <input type="text" id="fileTags" placeholder="e.g., action, rpg, multiplayer">
+                        </div>
+                        <div class="form-group">
+                            <label for="filePassword">Password (optional)</label>
+                            <input type="password" id="filePassword" placeholder="Protect with password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg upload-submit" style="width: 100%;">
+                        <i class="fas fa-upload"></i> Upload File
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon"><i class="fas fa-layer-group"></i></span>
+                        <span class="logo-text">Soft<span class="logo-highlight">Colony</span></span>
+                    </a>
+                    <p>The ultimate destination for games, movies, software, and more. Share and discover with ease.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#categories">Categories</a>
+                    <a href="index.html#featured">Trending</a>
+                    <a href="upload.html">Upload</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="category.html?type=games">Games</a>
+                    <a href="category.html?type=movies">Movies</a>
+                    <a href="category.html?type=software">Software</a>
+                    <a href="category.html?type=music">Music</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FileVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check admin session
+        window.addEventListener('load', function() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            const adminTime = sessionStorage.getItem('adminTime');
+            
+            if (!isLoggedIn || !adminTime || Date.now() - adminTime > 3600000) {
+                // Not logged in or session expired
+                sessionStorage.removeItem('adminLoggedIn');
+                sessionStorage.removeItem('adminTime');
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            // Update welcome message
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            if (welcomeMsg) {
+                welcomeMsg.textContent = 'Welcome, Admin!';
+            }
+        });
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminTime');
+            window.location.href = 'index.html';
+        }
+
+        // Upload Page Specific JS
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('fileInput');
+            const fileSelected = document.getElementById('fileSelected');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const removeFile = document.getElementById('removeFile');
+            const uploadForm = document.getElementById('uploadForm');
+
+            // Click to upload
+            dropzone.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // Drag and drop
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.style.borderColor = 'var(--primary-color)';
+                dropzone.style.background = 'rgba(99, 102, 241, 0.05)';
+            });
+
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.style.borderColor = 'var(--dark-border)';
+                dropzone.style.background = 'transparent';
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.style.borderColor = 'var(--dark-border)';
+                dropzone.style.background = 'transparent';
+                if (e.dataTransfer.files.length > 0) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Handle file
+            function handleFile(file) {
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+                fileSelected.classList.add('active');
+                dropzone.style.display = 'none';
+            }
+
+            // Remove file
+            removeFile.addEventListener('click', () => {
+                fileInput.value = '';
+                fileSelected.classList.remove('active');
+                dropzone.style.display = 'block';
+            });
+
+            // Form submission
+            uploadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                simulateUpload();
+            });
+
+            function simulateUpload() {
+                const progressContainer = document.getElementById('uploadProgress');
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                const submitBtn = document.querySelector('.upload-submit');
+
+                progressContainer.classList.add('active');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 12;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        progressFill.style.width = '100%';
+                        progressText.textContent = 'Upload complete!';
+
+                        setTimeout(() => {
+                            alert('File uploaded successfully!\n\nIn a real application, your file would be uploaded to our servers and made available for download.');
+                            progressContainer.classList.remove('active');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<i class="fas fa-upload"></i> Upload File';
+                            uploadForm.reset();
+                            fileSelected.classList.remove('active');
+                            dropzone.style.display = 'block';
+                        }, 500);
+                    } else {
+                        progressFill.style.width = progress + '%';
+                        progressText.textContent = Math.floor(progress) + '% uploaded';
+                    }
+                }, 150);
+            }
+
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
